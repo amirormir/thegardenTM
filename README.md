@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://portfolio-puce-two-79.vercel.app/logos/logo-garden.png" alt="Logo Garden" width="120">
+<img src="docs/screens/logo-garden.png" alt="Logo Garden" width="120">
 
 # Garden
 
@@ -60,11 +60,9 @@ thegardenTM/
 
 ## 📸 Aperçu
 
-<!-- Si le projet Vercel du portfolio est renommé un jour, copier les captures dans docs/screens/ et mettre à jour ces URLs. -->
-
 | Homepage — les gros noms du moment | Fiche joueur — valeur & stats |
 |---|---|
-| ![Homepage de Garden](https://portfolio-puce-two-79.vercel.app/projects/garden1.png) | ![Fiche joueur](https://portfolio-puce-two-79.vercel.app/projects/garden2.png) |
+| ![Homepage de Garden](docs/screens/garden1.png) | ![Fiche joueur](docs/screens/garden2.png) |
 
 ## 🚀 Lancer le projet
 
@@ -98,4 +96,4 @@ Autres commandes : `pnpm build` · `pnpm lint` · `pnpm typecheck` · `pnpm db:m
 ## 👤 Auteur
 
 **Amir Iradi** — Développeur full-stack, Montpellier
-[Portfolio](https://portfolio-puce-two-79.vercel.app) · [LinkedIn](https://www.linkedin.com/in/amir-iradi-93343a296/) · [GitHub](https://github.com/Amirormir)
+[Portfolio](https://amirormir.github.io) · [LinkedIn](https://www.linkedin.com/in/amir-iradi-93343a296/) · [GitHub](https://github.com/Amirormir)
