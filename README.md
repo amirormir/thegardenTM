@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="docs/screens/logo-garden.png" alt="Logo Garden" width="120">
+<img src="docs/screens/logo-garden.png" alt="Garden logo" width="120">
 
 # Garden
 
-**Un « Transfermarkt » pour une ligue amateur de League of Legends — l'écosystème complet.**
+**A "Transfermarkt" for an amateur League of Legends league: the whole ecosystem.**
 
-Valeurs des joueurs · marché des transferts · contrats · statistiques · classements · draft en temps réel · back-office
+Player values · transfer market · contracts · stats · standings · real-time draft · back office
 
-[![Démo](https://img.shields.io/badge/🌐_Démo_en_ligne-thegarden--tm--web.vercel.app-0E6F66?style=for-the-badge)](https://thegarden-tm-web.vercel.app)
+[![Demo](https://img.shields.io/badge/🌐_Demo-fictional_league-0E6F66?style=for-the-badge)](https://amirormir.github.io/projets/garden/demo/)
 
 ![Next.js](https://img.shields.io/badge/Next.js_15-000000?logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -23,50 +23,50 @@ Valeurs des joueurs · marché des transferts · contrats · statistiques · cla
 
 </div>
 
-Garden traite une ligue amateur comme une vraie compétition professionnelle. C'est le cœur d'un écosystème de trois briques qui partagent le même vocabulaire et le même rating :
+Garden treats an amateur league like a real professional competition. It is the heart of a three-part ecosystem that shares the same vocabulary and the same rating:
 
-- 🐍 [**replay-service**](https://github.com/Amirormir/replay-service) — microservice Python qui parse les replays `.rofl` et injecte les stats de match automatiquement ;
-- 🤖 [**bot-discord**](https://github.com/Amirormir/bot-discord) — matchmaking 5v5 sur Discord avec classement Glicko-2, relié à Garden par une API d'intégration.
+- 🐍 [**lol-replay-stats**](https://github.com/Amirormir/lol-replay-stats) — a Python microservice that parses `.rofl` replays and imports match stats automatically;
+- 🤖 [**bot-discord**](https://github.com/Amirormir/bot-discord) — 5v5 matchmaking on Discord with a Glicko-2 rating, connected to Garden through an integration API.
 
-## ✨ Fonctionnalités
+## ✨ Features
 
-**Zone publique** — homepage, transfermarket (valeurs des joueurs, comparaison, fiches détaillées), league (classement, matchs, stats, rulebook, historique), draft, rank, news et customs.
+**Public area** — homepage, transfermarket (player values, comparison, detailed player pages), league (standings, matches, stats, rulebook, history), draft, rank, news and customs.
 
-**Zone authentifiée** (Auth.js · Discord) — gestion d'équipe de bout en bout : roster, budget, contrats, transferts, paris, notifications, profil.
+**Signed-in area** (Auth.js · Discord) — end-to-end team management: roster, budget, contracts, transfers, bets, notifications, profile.
 
-**Back-office admin** — CRUD complet sur joueurs, équipes, matchs, champions, news, paris, contrats et utilisateurs ; import `.rofl` en un clic depuis le détail d'un match custom (les 10 lignes de stats sont pré-remplies, puis écrites en une seule transaction Prisma).
+**Admin back office** — full CRUD on players, teams, matches, champions, news, bets, contracts and users; one-click `.rofl` import from a custom match page (the 10 stat rows are pre-filled, then written in a single Prisma transaction).
 
-**Draft en temps réel** — serveur Socket.io dédié : timer, état pick/ban, persistance Redis.
+**Real-time draft** — dedicated Socket.io server: timer, pick/ban state, Redis persistence.
 
 ## 🏗️ Architecture
 
-Monorepo **Turborepo + pnpm** :
+**Turborepo + pnpm** monorepo:
 
 ```
 thegardenTM/
 ├── apps/
-│   ├── web/            # Site Next.js 15 (public + espace équipe + admin)
-│   └── realtime/       # Serveur Socket.io du draft (timer, pick/ban, Redis)
+│   ├── web/            # Next.js 15 site (public + team area + admin)
+│   └── realtime/       # Socket.io draft server (timer, pick/ban, Redis)
 ├── packages/
-│   ├── db/             # Prisma (schéma, client, seed)
-│   ├── draft-engine/   # Logique de draft réutilisable
-│   └── ...             # Types & configs partagés
+│   ├── db/             # Prisma (schema, client, seed)
+│   ├── draft-engine/   # Reusable draft logic
+│   └── ...             # Shared types & configs
 └── docs/
 ```
 
-**Deux bases, deux usages** : PostgreSQL (Prisma) pour la ligue officielle ; MongoDB pour les customs — saison 2, leaderboard avec tiers, ELO, MVP et ACE. Chaque monde a son modèle de données.
+**Two databases, two jobs**: PostgreSQL (Prisma) for the official league; MongoDB for customs — season 2, leaderboard with tiers, ELO, MVP and ACE. Each world has its own data model.
 
-**Intégrations** : Auth.js (Discord), Riot API (données joueurs), Cloudinary (médias), Redis Upstash (temps réel), tâches cron.
+**Integrations**: Auth.js (Discord), Riot API (player data), Cloudinary (media), Upstash Redis (real time), cron jobs.
 
-## 📸 Aperçu
+## 📸 Preview
 
-| Homepage — les gros noms du moment | Fiche joueur — valeur & stats |
+| Homepage — the big names of the moment | Player page — value & stats |
 |---|---|
-| ![Homepage de Garden](docs/screens/garden1.png) | ![Fiche joueur](docs/screens/garden2.png) |
+| ![Garden homepage](docs/screens/garden1.png) | ![Player page](docs/screens/garden2.png) |
 
-## 🚀 Lancer le projet
+## 🚀 Running the project
 
-**Prérequis** : `git`, Node.js ≥ 22.13, pnpm ≥ 10, un PostgreSQL et un MongoDB accessibles. Python 3.11+ uniquement pour l'import replay.
+**Requirements**: `git`, Node.js ≥ 22.13, pnpm ≥ 10, a reachable PostgreSQL and MongoDB. Python 3.11+ only for the replay import.
 
 ```bash
 git clone https://github.com/Amirormir/thegardenTM.git
@@ -74,26 +74,26 @@ cd thegardenTM
 pnpm install
 ```
 
-Copier `.env.example` vers `.env.local` (racine) et `apps/web/.env.local`, puis renseigner :
+Copy `.env.example` to `.env.local` (root) and `apps/web/.env.local`, then fill in:
 
-| Fichier | Variables |
+| File | Variables |
 |---|---|
 | `/.env.local` | `DATABASE_URL`, `DIRECT_URL`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `RIOT_API_KEY`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `CLOUDINARY_URL` |
-| `/apps/web/.env.local` | `MONGO_URL`, `REPLAY_SERVICE_URL` (par défaut `http://127.0.0.1:8000`) |
+| `/apps/web/.env.local` | `MONGO_URL`, `REPLAY_SERVICE_URL` (defaults to `http://127.0.0.1:8000`) |
 
 ```bash
-# Base vide ? Génération + schéma + seed :
+# Empty database? Generate the client, push the schema and seed:
 pnpm db:generate && pnpm db:push && pnpm db:seed
 
-# Démarrer (web sur http://localhost:3004)
+# Start (web on http://localhost:3004)
 pnpm dev
 ```
 
-Import `.rofl` (optionnel) : lancer [replay-service](https://github.com/Amirormir/replay-service) sur le port 8000 (`lol-stats serve --port 8000`). Le service est **découplé par design** : sans lui, le site tourne — on perd juste l'import automatique des stats.
+`.rofl` import (optional): run [lol-replay-stats](https://github.com/Amirormir/lol-replay-stats) on port 8000 (`lol-stats serve --port 8000`). The service is **decoupled by design**: without it the site still runs, you only lose the automatic stats import.
 
-Autres commandes : `pnpm build` · `pnpm lint` · `pnpm typecheck` · `pnpm db:migrate` · `pnpm db:studio`. Notes internes et checklist de dépannage : [`docs/DEV.md`](docs/DEV.md).
+Other commands: `pnpm build` · `pnpm lint` · `pnpm typecheck` · `pnpm db:migrate` · `pnpm db:studio`. Internal notes and troubleshooting checklist: [`docs/DEV.md`](docs/DEV.md).
 
-## 👤 Auteur
+## 👤 Author
 
-**Amir Iradi** — Développeur full-stack, Montpellier
+**Amir Iradi** — Full-stack & AI developer, Montpellier
 [Portfolio](https://amirormir.github.io) · [LinkedIn](https://www.linkedin.com/in/amir-iradi-93343a296/) · [GitHub](https://github.com/Amirormir)
